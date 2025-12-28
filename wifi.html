@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wi-Fi Access</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      width: 330px;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+    }
+    button {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="formBox">
+  <h2>Wi-Fi Access</h2>
+
+  <input type="text" id="nom" placeholder="Last name" required>
+  <input type="text" id="prenom" placeholder="First name" required>
+  <input type="date" id="naissance" required>
+  <input type="email" id="email" placeholder="Email address" required>
+
+  <button onclick="envoyer()">Submit</button>
+</div>
+
+<div class="box" id="wifiBox" style="display:none;">
+  <h2>Wi-Fi Credentials</h2>
+  <p><strong>Network:</strong> TP-Link_FBE4</p>
+  <p><strong>Password:</strong> 63493702</p>
+</div>
+
+<script>
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwbxfziatoWkBuyH0-0ZVEavRWGk886TZOLiENOxXiwQAOKHBIR27pVYUC1moGgLo_uZQ/exec";
+
+function envoyer() {
+  const nom = document.getElementById("nom").value;
+  const prenom = document.getElementById("prenom").value;
+  const naissance = document.getElementById("naissance").value;
+  const email = document.getElementById("email").value;
+
+  if (!nom || !prenom || !naissance || !email) {
+    alert("Please fill in all fields");
+    return;
+  }
+
+  fetch(URL_SCRIPT, {
+    method: "POST",
+    body: JSON.stringify({
+      nom: nom,
+      prenom: prenom,
+      naissance: naissance,
+      email: email
+    })
+  })
+  .then(() => {
+    document.getElementById("formBox").style.display = "none";
+    document.getElementById("wifiBox").style.display = "block";
+  })
+  .catch(() => {
+    alert("Error sending data");
+  });
+}
+</script>
+
+</body>
+</html>
